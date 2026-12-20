@@ -1,4 +1,21 @@
-# Logs
+# dependencies
+node_modules
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# QA artifacts
+.artifacts/
+test-results/
+playwright-report/
+
+# local env
+.env*.local
+
+# logs
 logs
 *.log
 npm-debug.log*
@@ -7,12 +24,7 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
+# editors and OS
 .vscode/*
 !.vscode/extensions.json
 .idea

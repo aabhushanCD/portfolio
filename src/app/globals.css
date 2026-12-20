@@ -1,0 +1,522 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #e9ede5;
+  --color-surface: #f5f7f2;
+  --color-ink: #14201a;
+  --color-ink-muted: #4b5a51;
+  --color-cobalt: #1f3fc4;
+  --color-cobalt-deep: #142b96;
+  --color-line: #c5cec2;
+  --color-mark: #f2d264;
+
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-familjen), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --motion-fast: 140ms;
+  --motion-base: 240ms;
+  --motion-reveal: 640ms;
+  --motion-draw: 700ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-draw: cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+html {
+  background-color: var(--color-paper);
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-mark);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: 3px;
+  transition: none !important;
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+.shell {
+  width: 100%;
+  max-width: 1296px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .shell {
+    padding-inline: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .shell {
+    padding-inline: 48px;
+  }
+}
+
+.section-space {
+  padding-block: clamp(72px, 10vw, 128px);
+}
+
+.menu-drawer::backdrop {
+  background: transparent;
+}
+
+/* Header rule -------------------------------------------------------------- */
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--color-line);
+  pointer-events: none;
+}
+
+/* Navigation active underline --------------------------------------------- */
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 6px;
+  height: 2px;
+  background-color: var(--color-cobalt);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms var(--ease-standard);
+}
+
+.nav-link[aria-current="location"]::after {
+  transform: scaleX(1);
+}
+
+/* Project index underline -------------------------------------------------- */
+
+.index-link-title {
+  padding-bottom: 3px;
+  background-image:
+    linear-gradient(var(--color-cobalt), var(--color-cobalt)),
+    linear-gradient(var(--color-cobalt), var(--color-cobalt));
+  background-repeat: no-repeat;
+  background-position:
+    0 100%,
+    0 100%;
+  background-size:
+    100% 1px,
+    0% 2px;
+  transition: background-size 180ms var(--ease-standard);
+}
+
+.index-link:hover .index-link-title,
+.index-link:focus-visible .index-link-title {
+  background-size:
+    100% 1px,
+    100% 2px;
+}
+
+/* Email link --------------------------------------------------------------- */
+
+.email-link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: currentColor;
+}
+
+/* Project target acknowledgement ------------------------------------------ */
+
+article[id^="project-"] {
+  position: relative;
+}
+
+article[id^="project-"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: -1px;
+  height: 2px;
+  background-color: var(--color-cobalt);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: left;
+}
+
+/* Spec tables and stack list ---------------------------------------------- */
+
+.spec-table {
+  position: relative;
+}
+
+.spec-table::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background-color: var(--color-line);
+  transform-origin: left;
+}
+
+/* CamBridge diagram line origins ------------------------------------------ */
+
+.diagram-line {
+  transform-origin: left;
+}
+
+.diagram-line-end {
+  transform-origin: right;
+}
+
+/* Copy confirmation check -------------------------------------------------- */
+
+.copy-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* Keyframes ---------------------------------------------------------------- */
+
+@keyframes line-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes header-rule {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes drawer-out {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0.6;
+  }
+}
+
+@keyframes drawer-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes target-rule {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  22% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  68% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Motion ------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Header rule draws on load */
+  .site-header::after {
+    animation: header-rule 520ms var(--ease-draw) both;
+  }
+
+  /* Nav and pointer feedback */
+  .email-link {
+    transition:
+      color var(--motion-fast) var(--ease-standard),
+      text-decoration-color var(--motion-draw) var(--ease-draw) 80ms;
+  }
+
+  .motion-ready .email-link:not([data-inview]) {
+    text-decoration-color: transparent;
+  }
+
+  /* Project target highlight (applied after smooth scroll settles) */
+  article[id^="project-"][data-target-active]::after {
+    animation: target-rule 1300ms var(--ease-settle) both;
+  }
+
+  /* Drawer */
+  .menu-drawer[open] {
+    animation: drawer-in 200ms var(--ease-standard) both;
+  }
+
+  .menu-drawer[open].is-closing {
+    animation: drawer-out 180ms var(--ease-standard) both;
+  }
+
+  .motion-ready .menu-drawer[open]:not(.is-closing) .drawer-stagger {
+    animation: drawer-item-in 300ms var(--ease-settle) both;
+    animation-delay: var(--drawer-delay, 90ms);
+  }
+
+  /* Copy confirmation check */
+  .motion-ready .copy-check {
+    stroke-dashoffset: 1;
+    animation: check-draw 280ms var(--ease-draw) 40ms forwards;
+  }
+
+  /* Generic scroll reveal */
+  .motion-ready [data-motion="reveal"] {
+    transition:
+      opacity 560ms var(--ease-settle),
+      transform 560ms var(--ease-settle);
+    transition-delay: var(--motion-delay, 0ms);
+  }
+
+  .motion-ready [data-motion="reveal"]:not([data-inview]) {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  /* Image plates: clip the image itself, never the observed wrapper */
+  .motion-ready [data-motion="plate"] img {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+    transition:
+      clip-path 680ms var(--ease-settle),
+      transform 760ms var(--ease-settle);
+  }
+
+  .motion-ready [data-motion="plate"]:not([data-inview]) img {
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.025);
+  }
+
+  /* Highlight bullets */
+  .motion-ready [data-motion="bullet"] {
+    transition:
+      opacity 480ms var(--ease-settle),
+      transform 480ms var(--ease-settle);
+    transition-delay: var(--motion-delay, 0ms);
+  }
+
+  .motion-ready [data-motion="bullet"]:not([data-inview]) {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  .motion-ready [data-motion="bullet"]::before {
+    transform-origin: left;
+    transition: transform 360ms var(--ease-draw);
+    transition-delay: calc(var(--motion-delay, 0ms) + 120ms);
+  }
+
+  .motion-ready [data-motion="bullet"]:not([data-inview])::before {
+    transform: scaleX(0);
+  }
+
+  /* Spec tables and the About stack list */
+  .motion-ready .spec-table::before {
+    transition: transform 540ms var(--ease-draw);
+  }
+
+  .motion-ready .spec-table:not([data-inview])::before {
+    transform: scaleX(0);
+  }
+
+  .motion-ready .spec-table > div {
+    transition:
+      opacity 420ms var(--ease-settle),
+      transform 420ms var(--ease-settle);
+  }
+
+  .motion-ready .spec-table:not([data-inview]) > div {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  .motion-ready .spec-table[data-inview] > div:nth-child(2) {
+    transition-delay: 50ms;
+  }
+
+  .motion-ready .spec-table[data-inview] > div:nth-child(3) {
+    transition-delay: 90ms;
+  }
+
+  .motion-ready .spec-table[data-inview] > div:nth-child(4) {
+    transition-delay: 130ms;
+  }
+
+  .motion-ready .spec-table[data-inview] > div:nth-child(5) {
+    transition-delay: 170ms;
+  }
+
+  /* Hero entity figure */
+  .motion-ready [data-motion="figure"]:not([data-inview]) .relation-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .motion-ready [data-motion="figure"][data-inview] .relation-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: line-draw 600ms var(--ease-draw) forwards;
+    animation-delay: var(--line-delay, 120ms);
+  }
+
+  .motion-ready [data-motion="figure"] .entity-node {
+    transition:
+      opacity 420ms var(--ease-settle),
+      transform 420ms var(--ease-settle);
+    transition-delay: var(--node-delay, 220ms);
+  }
+
+  .motion-ready [data-motion="figure"]:not([data-inview]) .entity-node {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  .motion-ready [data-motion="figure"] figcaption {
+    transition:
+      opacity 420ms var(--ease-settle) 420ms,
+      transform 420ms var(--ease-settle) 420ms;
+  }
+
+  .motion-ready [data-motion="figure"]:not([data-inview]) figcaption {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  /* CamBridge architecture figure */
+  .motion-ready [data-motion="diagram"] .diagram-stage {
+    transition:
+      opacity 520ms var(--ease-settle),
+      transform 520ms var(--ease-settle);
+    transition-delay: var(--diagram-delay, 0ms);
+  }
+
+  .motion-ready [data-motion="diagram"]:not([data-inview]) .diagram-stage {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .motion-ready [data-motion="diagram"] .diagram-line {
+    transform: scaleX(1);
+    transition: transform 520ms var(--ease-draw) 140ms;
+  }
+
+  .motion-ready [data-motion="diagram"]:not([data-inview]) .diagram-line {
+    transform: scaleX(0);
+  }
+
+  .motion-ready [data-motion="diagram"] .diagram-notes {
+    transition:
+      opacity 480ms var(--ease-settle) 260ms,
+      transform 480ms var(--ease-settle) 260ms;
+  }
+
+  .motion-ready [data-motion="diagram"]:not([data-inview]) .diagram-notes {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+@media print {
+  .motion-ready [data-motion],
+  .motion-ready [data-motion] * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .motion-ready [data-motion] .relation-line {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .motion-ready [data-motion]::before,
+  .motion-ready [data-motion]::after {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .motion-ready .email-link {
+    text-decoration-color: currentColor !important;
+    transition: none !important;
+  }
+
+  article[id^="project-"]::after {
+    display: none;
+  }
+}
